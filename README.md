@@ -6,23 +6,20 @@ datos) y TDD para una nueva funcionalidad.
 
 ## Estructura
 
-```
 src/main/java/com/utng/tienda/
   model/Producto.java
   dao/ProductoDAO.java
   service/ProductoService.java
 src/test/java/com/utng/tienda/
-  dao/ProductoDAOMemoria.java      (stub de prueba, sin BD)
+  dao/ProductoDAOMemoria.java     
   model/ProductoTest.java
   service/ProductoServiceTest.java
-```
 
 ## Pruebas
 
 - **Total de tests:** 17 (`@Test`) — 4 en `ProductoTest`, 13 en `ProductoServiceTest`.
-- **Cobertura alcanzada en `ProductoService`:** >= 70% (ver `cobertura.png`
-  con la captura del reporte "Run with Coverage" de IntelliJ, o el reporte
-  HTML generado por JaCoCo en `target/site/jacoco/index.html`).
+- **Cobertura alcanzada en `ProductoService`:** 100% de instrucciones y 94%
+  de ramas (ver `cobertura.png` con la captura del reporte JaCoCo).
 - **Como ejecutarlos:**
   - Con Maven: `mvn test` (el reporte de cobertura JaCoCo se genera
     automaticamente en `target/site/jacoco/index.html`).
@@ -36,7 +33,7 @@ en un `ArrayList` en memoria, sin conectarse a ninguna base de datos. Se
 usa en `@BeforeEach` de `ProductoServiceTest` para aislar las pruebas del
 servicio de cualquier dependencia externa.
 
-### TDD — `calcularTotalConDescuento`
+### TDD — calcularTotalConDescuento
 
 Se aplico TDD para agregar `ProductoService.calcularTotalConDescuento(Producto, double)`:
 
