@@ -1,0 +1,3 @@
+com\utng\tienda\dao\ProductoDAO.class
+com\utng\tienda\service\ProductoService.class
+com\utng\tienda\model\Producto.class

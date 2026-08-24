@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ProductoService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">tienda-utng</a> &gt; <a href="index.source.html" class="el_package">com.utng.tienda.service</a> &gt; <span class="el_source">ProductoService.java</span></div><h1>ProductoService.java</h1><pre class="source lang-java linenums">package com.utng.tienda.service;
+
+import com.utng.tienda.dao.ProductoDAO;
+import com.utng.tienda.model.Producto;
+
+import java.util.List;
+
+public class ProductoService {
+
+    private final ProductoDAO dao;
+
+<span class="fc" id="L12">    public ProductoService(ProductoDAO dao) {</span>
+<span class="fc bfc" id="L13" title="All 2 branches covered.">        if (dao == null) {</span>
+<span class="fc" id="L14">            throw new IllegalArgumentException(&quot;El DAO no puede ser null&quot;);</span>
+        }
+<span class="fc" id="L16">        this.dao = dao;</span>
+<span class="fc" id="L17">    }</span>
+
+    /**
+     * Registra un producto nuevo. Retorna el ID autoincremental asignado.
+     */
+    public int registrar(Producto producto) {
+<span class="fc bfc" id="L23" title="All 2 branches covered.">        if (producto == null) {</span>
+<span class="fc" id="L24">            throw new IllegalArgumentException(&quot;El producto no puede ser null&quot;);</span>
+        }
+<span class="fc" id="L26">        return dao.insert(producto);</span>
+    }
+
+    /**
+     * Vende una cantidad de producto, descontando stock.
+     * Lanza IllegalStateException si el stock es insuficiente.
+     */
+    public void vender(String codigo, int cantidad) {
+<span class="pc bpc" id="L34" title="1 of 4 branches missed.">        if (codigo == null || codigo.isBlank()) {</span>
+<span class="fc" id="L35">            throw new IllegalArgumentException(&quot;El codigo no puede ser null ni vacio&quot;);</span>
+        }
+<span class="fc bfc" id="L37" title="All 2 branches covered.">        if (cantidad &lt;= 0) {</span>
+<span class="fc" id="L38">            throw new IllegalArgumentException(&quot;La cantidad debe ser mayor a cero&quot;);</span>
+        }
+
+<span class="fc" id="L41">        Producto producto = dao.findByCodigo(codigo)</span>
+<span class="fc" id="L42">                .orElseThrow(() -&gt; new IllegalStateException(&quot;Producto no encontrado: &quot; + codigo));</span>
+
+<span class="fc bfc" id="L44" title="All 2 branches covered.">        if (producto.getStock() &lt; cantidad) {</span>
+<span class="fc" id="L45">            throw new IllegalStateException(</span>
+<span class="fc" id="L46">                    &quot;Stock insuficiente para &quot; + codigo + &quot;: disponible=&quot; + producto.getStock()</span>
+                            + &quot;, solicitado=&quot; + cantidad);
+        }
+
+<span class="fc" id="L50">        dao.updateStock(codigo, producto.getStock() - cantidad);</span>
+<span class="fc" id="L51">    }</span>
+
+    public List&lt;Producto&gt; listar() {
+<span class="fc" id="L54">        return dao.findAll();</span>
+    }
+
+    /**
+     * Calcula el precio final de un producto aplicando un descuento.
+     * Ej: precio=100, descuento=0.10 (10%) -&gt; resultado=90.0
+     *
+     * @param producto producto sobre el que se calcula el descuento (no null)
+     * @param descuento porcentaje de descuento expresado como decimal, entre 0 y 1
+     */
+    public double calcularTotalConDescuento(Producto producto, double descuento) {
+<span class="fc bfc" id="L65" title="All 2 branches covered.">        if (producto == null) {</span>
+<span class="fc" id="L66">            throw new IllegalArgumentException(&quot;El producto no puede ser null&quot;);</span>
+        }
+<span class="fc bfc" id="L68" title="All 2 branches covered.">        if (descuento &lt; 0) {</span>
+<span class="fc" id="L69">            throw new IllegalArgumentException(&quot;El descuento no puede ser negativo&quot;);</span>
+        }
+<span class="fc bfc" id="L71" title="All 2 branches covered.">        if (descuento &gt; 1) {</span>
+<span class="fc" id="L72">            throw new IllegalArgumentException(&quot;El descuento no puede ser mayor a 1 (100%)&quot;);</span>
+        }
+<span class="fc" id="L74">        return producto.getPrecio() * (1 - descuento);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

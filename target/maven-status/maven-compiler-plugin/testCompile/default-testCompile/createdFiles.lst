@@ -1,0 +1,3 @@
+com\utng\tienda\model\ProductoTest.class
+com\utng\tienda\dao\ProductoDAOMemoria.class
+com\utng\tienda\service\ProductoServiceTest.class
